@@ -1,0 +1,27 @@
+name: Codeql-analysis
+
+on: 
+  push: 
+    branches: [  main  ]
+  pull_request: 
+    branches: [  main  ]
+jobs:
+  build:  
+    runs-on: [ ubuntu-latest ]
+
+    steps:
+      - name: checkout source code
+        uses: actions/checkout@v4
+      - name: Python setup
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+
+      - run: pip install -r requirements.txt
+      - run: echo "setup complete, so far so good"
+
+      - name: Run unit tests
+        run: pytest
+      
+      
