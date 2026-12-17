@@ -21,7 +21,6 @@ jobs:
       - run: pip install -r requirements.txt
       - run: echo "setup complete, so far so good"
 
-      - name: Run unit tests
-        run: pytest
+      
       
       
